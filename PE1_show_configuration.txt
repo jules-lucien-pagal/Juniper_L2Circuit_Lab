@@ -1,0 +1,53 @@
+root@PE1# run show configuration | display set 
+set version 25.4R1.12
+set system host-name PE1
+set system root-authentication encrypted-password "$6$nt5LmUzL$fs6end8nYBY5knzLgeIjoMT7MeRELrunP5TMLwPfo.kBmbRBTLSspJL4..8TwopzoffJObR67bdx9/m4QQxQN."
+set system login announcement "Provide Your Credentials"
+set system login message "Authorized Access Only Is Prohibited"
+set system syslog file interactive-commands interactive-commands any
+set system syslog file messages any notice
+set system syslog file messages authorization info
+set system processes dhcp-service traceoptions file dhcp_logfile
+set system processes dhcp-service traceoptions file size 10m
+set system processes dhcp-service traceoptions level all
+set system processes dhcp-service traceoptions flag packet
+set interfaces ge-0/0/1 unit 0 family inet address 10.57.20.1/29
+set interfaces ge-0/0/1 unit 0 family iso
+set interfaces ge-0/0/1 unit 0 family mpls
+set interfaces ge-0/0/2 unit 0 family inet address 10.57.30.2/29
+set interfaces ge-0/0/2 unit 0 family iso
+set interfaces ge-0/0/2 unit 0 family mpls
+set interfaces ge-0/0/3 vlan-tagging
+set interfaces ge-0/0/3 encapsulation flexible-ethernet-services
+set interfaces ge-0/0/3 unit 100 encapsulation vlan-ccc
+set interfaces ge-0/0/3 unit 100 vlan-id 100
+set interfaces ge-0/0/3 unit 200 encapsulation vlan-ccc
+set interfaces ge-0/0/3 unit 200 vlan-id 200
+set interfaces fxp0 unit 0 family inet dhcp vendor-id Juniper-vmx-VM6B2FE4CD04
+set interfaces fxp0 unit 0 family inet6 dhcpv6-client client-type stateful
+set interfaces fxp0 unit 0 family inet6 dhcpv6-client client-ia-type ia-na
+set interfaces fxp0 unit 0 family inet6 dhcpv6-client client-identifier duid-type duid-ll
+set interfaces fxp0 unit 0 family inet6 dhcpv6-client vendor-id Juniper:vmx:VM6B2FE4CD04
+set interfaces lo0 unit 0 family inet address 1.1.1.1/32
+set interfaces lo0 unit 0 family iso address 49.0001.0001.0001.00
+set policy-options policy-statement ISIS_2_OSPF term IS-OS from protocol ospf
+set policy-options policy-statement ISIS_2_OSPF term IS-OS then accept
+set protocols router-advertisement interface fxp0.0 managed-configuration
+set protocols isis interface ge-0/0/1.0 level 2 metric 1000
+set protocols isis interface ge-0/0/2.0 level 2 metric 1000
+set protocols isis interface lo0.0 passive
+set protocols isis level 2 wide-metrics-only
+set protocols isis export ISIS_2_OSPF
+set protocols l2circuit neighbor 2.2.2.2 interface ge-0/0/3.100 virtual-circuit-id 100
+set protocols l2circuit neighbor 2.2.2.2 interface ge-0/0/3.100 backup-neighbor 4.4.4.4 virtual-circuit-id 100
+set protocols l2circuit neighbor 2.2.2.2 interface ge-0/0/3.200 virtual-circuit-id 200
+set protocols l2circuit neighbor 2.2.2.2 interface ge-0/0/3.200 backup-neighbor 4.4.4.4 virtual-circuit-id 200
+set protocols ldp interface ge-0/0/1.0
+set protocols ldp interface ge-0/0/2.0
+set protocols ldp interface lo0.0
+set protocols mpls interface ge-0/0/1.0
+set protocols mpls interface ge-0/0/2.0
+
+[edit]
+root@PE1# 
+
